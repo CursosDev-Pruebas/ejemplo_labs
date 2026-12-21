@@ -20,9 +20,9 @@
       hour12: false,
     }).format(currentDate);
 
-  const describeCity = ({ name, timeZone }) => `${name}: ${formatTime(timeZone)}`;
+  const toCityLine = ({ name, timeZone }) => `${name}: ${formatTime(timeZone)}`;
 
-  console.log(`Hora actual en ${describeCity(HOME_CITY)}`);
+  console.log(`Hora actual en ${toCityLine(HOME_CITY)}`);
   console.log('Hora actual en el resto de ciudades:');
-  OTHER_CITIES.map(describeCity).forEach((line) => console.log(`- ${line}`));
+  OTHER_CITIES.map(toCityLine).forEach((line) => console.log(`- ${line}`));
 })();
