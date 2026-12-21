@@ -1,22 +1,28 @@
-// Lab 01
-(function () {
-  var d = new Date();
-  var ciudades = ['America/Lima', 'America/Los_Angeles', 'Europe/Madrid', 'America/New_York', 'America/Argentina/Buenos_Aires'];
-  for (var i = 0; i < ciudades.length; i++) {
-    if (i == 0) {
-      console.log('Lima: ' + d.toLocaleTimeString('es-PE', { timeZone: 'America/Lima' }));
-    }
-    if (i == 1) {
-      console.log('Los Angeles: ' + d.toLocaleTimeString('es-PE', { timeZone: 'America/Los_Angeles' }));
-    }
-    if (i == 2) {
-      console.log('Madrid: ' + d.toLocaleTimeString('es-PE', { timeZone: 'Europe/Madrid' }));
-    }
-    if (i == 3) {
-      console.log('New York: ' + d.toLocaleTimeString('es-PE', { timeZone: 'America/New_York' }));
-    }
-    if (i == 4) {
-      console.log('Buenos Aires: ' + d.toLocaleTimeString('es-PE', { timeZone: 'America/Argentina/Buenos_Aires' }));
-    }
-  }
+// Lab 01: función auto invocada (IIFE) que muestra la hora actual en varias ciudades.
+(() => {
+  const HOME_CITY = { name: 'Lima', timeZone: 'America/Lima' };
+
+  const OTHER_CITIES = [
+    { name: 'Los Ángeles', timeZone: 'America/Los_Angeles' },
+    { name: 'Madrid', timeZone: 'Europe/Madrid' },
+    { name: 'New York', timeZone: 'America/New_York' },
+    { name: 'Buenos Aires', timeZone: 'America/Argentina/Buenos_Aires' },
+  ];
+
+  const now = new Date();
+
+  const formatTime = (timeZone) =>
+    new Intl.DateTimeFormat('es-PE', {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(now);
+
+  const describeCity = ({ name, timeZone }) => `${name}: ${formatTime(timeZone)}`;
+
+  console.log(`Hora actual en ${describeCity(HOME_CITY)}`);
+  console.log('Hora actual en otras ciudades:');
+  OTHER_CITIES.map(describeCity).forEach((line) => console.log(`- ${line}`));
 })();
