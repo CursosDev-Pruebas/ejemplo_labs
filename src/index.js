@@ -9,7 +9,7 @@
     { name: 'Buenos Aires', timeZone: 'America/Argentina/Buenos_Aires' },
   ];
 
-  const now = new Date();
+  const currentDate = new Date();
 
   const formatTime = (timeZone) =>
     new Intl.DateTimeFormat('es-PE', {
@@ -18,7 +18,7 @@
       minute: '2-digit',
       second: '2-digit',
       hour12: false,
-    }).format(now);
+    }).format(currentDate);
 
   const describeCity = ({ name, timeZone }) => `${name}: ${formatTime(timeZone)}`;
 
