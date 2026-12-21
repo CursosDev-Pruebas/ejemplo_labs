@@ -23,6 +23,6 @@
   const describeCity = ({ name, timeZone }) => `${name}: ${formatTime(timeZone)}`;
 
   console.log(`Hora actual en ${describeCity(HOME_CITY)}`);
-  console.log('Hora actual en otras ciudades:');
+  console.log('Hora actual en el resto de ciudades:');
   OTHER_CITIES.map(describeCity).forEach((line) => console.log(`- ${line}`));
 })();
